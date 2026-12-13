@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="100%" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Five steps from shell to kernel</title>
+<desc id="dsc">The final five-step chain: bind the SELinux page, write enforcing=0, write modprobe_path, trigger a module request, and let the kernel run the helper as uid 0.</desc>
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+  <feDropShadow dx="0" dy="7" stdDeviation="11" flood-color="#0f172a" flood-opacity="0.075"/>
+</filter>
+<marker id="a-cyan" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0891b2"/>
+</marker>
+<marker id="a-violet" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+</marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#059669"/>
+</marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#d97706"/>
+</marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+</marker>
+<marker id="a-slate" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+</marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1400" height="860" rx="16" fill="#f8fafc"/>
+<rect x="1" y="1" width="1398" height="858" rx="16" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<text x="70" y="58" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="2.2">FIGURE 09 · THE CHAIN</text>
+<text x="70" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#0f172a" xml:space="preserve" font-weight="700">Five steps from shell to kernel</text>
+<text x="70" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#475569" xml:space="preserve">Two 8-byte writes, one module request, one helper.</text>
+<line x1="70" y1="152" x2="1330" y2="152" stroke="#e2e8f0" stroke-width="1.5"/>
+
+<rect x="70" y="200" width="230" height="420" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="218" width="4" height="384" rx="2" fill="#0891b2" stroke="none" stroke-width="1.5"/>
+<circle cx="98" cy="236" r="15" fill="#0891b2"/><text x="98" y="240.68" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#ffffff" xml:space="preserve" font-weight="700" text-anchor="middle">1</text>
+<text x="90" y="285" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Bind</text>
+<text x="90" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#0891b2" xml:space="preserve">BIND_EXTERNAL</text>
+<text x="90" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#0891b2" xml:space="preserve">0x2ada000</text>
+<text x="90" y="390" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155" xml:space="preserve">GPU PTE maps the</text>
+<text x="90" y="410" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155" xml:space="preserve">SELinux cache line</text>
+<text x="90" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#64748b" xml:space="preserve">bind(EXT_VA, ...)</text>
+<line x1="90" y1="505" x2="280" y2="505" stroke="#e2e8f0" stroke-width="1"/>
+<text x="90" y="540" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#0891b2" xml:space="preserve" font-weight="700">→ PTE in the GPU table</text>
+<path d="M 304.0 410.0 L 316.0 410.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<rect x="320" y="200" width="230" height="420" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="321" y="218" width="4" height="384" rx="2" fill="#d97706" stroke="none" stroke-width="1.5"/>
+<circle cx="348" cy="236" r="15" fill="#d97706"/><text x="348" y="240.68" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#ffffff" xml:space="preserve" font-weight="700" text-anchor="middle">2</text>
+<text x="340" y="285" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Enforce off</text>
+<text x="340" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#d97706" xml:space="preserve">wb8</text>
+<text x="340" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#d97706" xml:space="preserve">0x2ada728 = 0</text>
+<text x="340" y="390" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155" xml:space="preserve">secmark_refcount = 0</text>
+<text x="340" y="410" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155" xml:space="preserve">enforcing = 0</text>
+<text x="340" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#64748b" xml:space="preserve">8-byte write</text>
+<line x1="340" y1="505" x2="530" y2="505" stroke="#e2e8f0" stroke-width="1"/>
+<text x="340" y="540" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#d97706" xml:space="preserve" font-weight="700">→ SELinux permissive</text>
+<path d="M 554.0 410.0 L 566.0 410.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-amber)"/>
+<rect x="570" y="200" width="230" height="420" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="571" y="218" width="4" height="384" rx="2" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="598" cy="236" r="15" fill="#7c3aed"/><text x="598" y="240.68" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#ffffff" xml:space="preserve" font-weight="700" text-anchor="middle">3</text>
+<text x="590" y="285" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">modprobe</text>
+<text x="590" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#7c3aed" xml:space="preserve">0x2869df0</text>
+<text x="590" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#7c3aed" xml:space="preserve">&quot;/data/local/tmp/x&quot;</text>
+<text x="590" y="390" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155" xml:space="preserve">three 8-byte writes</text>
+<text x="590" y="410" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155" xml:space="preserve">one page, one bind</text>
+<text x="590" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#64748b" xml:space="preserve">--wb8seq</text>
+<line x1="590" y1="505" x2="780" y2="505" stroke="#e2e8f0" stroke-width="1"/>
+<text x="590" y="540" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#7c3aed" xml:space="preserve" font-weight="700">→ kernel path replaced</text>
+<path d="M 804.0 410.0 L 816.0 410.0" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-violet)"/>
+<rect x="820" y="200" width="230" height="420" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="821" y="218" width="4" height="384" rx="2" fill="#059669" stroke="none" stroke-width="1.5"/>
+<circle cx="848" cy="236" r="15" fill="#059669"/><text x="848" y="240.68" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#ffffff" xml:space="preserve" font-weight="700" text-anchor="middle">4</text>
+<text x="840" y="285" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Trigger</text>
+<text x="840" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#059669" xml:space="preserve">socket(AF_INET,</text>
+<text x="840" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#059669" xml:space="preserve">SOCK_STREAM, 132)</text>
+<text x="840" y="390" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155" xml:space="preserve">request_module()</text>
+<text x="840" y="410" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155" xml:space="preserve">call_modprobe()</text>
+<text x="840" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#64748b" xml:space="preserve">waits for the helper</text>
+<line x1="840" y1="505" x2="1030" y2="505" stroke="#e2e8f0" stroke-width="1"/>
+<text x="840" y="540" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#059669" xml:space="preserve" font-weight="700">→ helper starts</text>
+<path d="M 1054.0 410.0 L 1066.0 410.0" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="1070" y="200" width="230" height="420" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1071" y="218" width="4" height="384" rx="2" fill="#dc2626" stroke="none" stroke-width="1.5"/>
+<circle cx="1098" cy="236" r="15" fill="#dc2626"/><text x="1098" y="240.68" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#ffffff" xml:space="preserve" font-weight="700" text-anchor="middle">5</text>
+<text x="1090" y="285" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Helper</text>
+<text x="1090" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#dc2626" xml:space="preserve">uid=0</text>
+<text x="1090" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#dc2626" xml:space="preserve">u:r:kernel:s0</text>
+<text x="1090" y="390" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155" xml:space="preserve">writes pwned</text>
+<text x="1090" y="410" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155" xml:space="preserve">runs cmd as root</text>
+<text x="1090" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#64748b" xml:space="preserve">call_usermodehelper</text>
+<line x1="1090" y1="505" x2="1280" y2="505" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1090" y="540" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#dc2626" xml:space="preserve" font-weight="700">→ uid 0 shell</text>
+<rect x="70" y="660" width="1260" height="110" rx="16" fill="#ecfeff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="678" width="4" height="74" rx="2" fill="#0891b2" stroke="none" stroke-width="1.5"/>
+<text x="95" y="692" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#0f172a" xml:space="preserve" font-weight="700">Why two processes</text>
+<text x="95" y="722" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155" xml:space="preserve">Only one external bind is effective per Mali session. --pwn writes enforcing, then re-execs</text>
+<text x="95" y="744" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">/proc/self/exe --pwnmod to get a fresh session for modprobe_path.</text>
+<line x1="70" y1="800" x2="1330" y2="800" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="814" width="18" height="4" rx="2" fill="#0891b2"/>
+<text x="96" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">bind</text>
+<rect x="157.6" y="814" width="18" height="4" rx="2" fill="#d97706"/>
+<text x="183.6" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">SELinux</text>
+<rect x="265.9" y="814" width="18" height="4" rx="2" fill="#7c3aed"/>
+<text x="291.9" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">modprobe</text>
+<rect x="381.09999999999997" y="814" width="18" height="4" rx="2" fill="#059669"/>
+<text x="407.09999999999997" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">trigger</text>
+<rect x="489.4" y="814" width="18" height="4" rx="2" fill="#dc2626"/>
+<text x="515.4" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">helper</text>
+<text x="1330" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve" text-anchor="end">reboot restores everything</text>
+</svg>

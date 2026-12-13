@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="100%" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">A root shell behind an abstract socket</title>
+<desc id="dsc">The interactive root shell path: host mibox-shell, adb forward, the rootshell daemon on an abstract Unix socket, SO_PEERCRED checks, forkpty, and the shell.</desc>
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+  <feDropShadow dx="0" dy="7" stdDeviation="11" flood-color="#0f172a" flood-opacity="0.075"/>
+</filter>
+<marker id="a-cyan" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0891b2"/>
+</marker>
+<marker id="a-violet" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+</marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#059669"/>
+</marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#d97706"/>
+</marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+</marker>
+<marker id="a-slate" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+</marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1400" height="860" rx="16" fill="#f8fafc"/>
+<rect x="1" y="1" width="1398" height="858" rx="16" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<text x="70" y="58" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="2.2">FIGURE 10 · THE SHELL</text>
+<text x="70" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#0f172a" xml:space="preserve" font-weight="700">A root shell behind an abstract socket</text>
+<text x="70" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#475569" xml:space="preserve">rootshell checks SO_PEERCRED, allocates a pty, and relays bytes between adb and /system/bin/sh.</text>
+<line x1="70" y1="152" x2="1330" y2="152" stroke="#e2e8f0" stroke-width="1.5"/>
+
+<rect x="70" y="210" width="250" height="260" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="228" width="4" height="224" rx="2" fill="#0891b2" stroke="none" stroke-width="1.5"/>
+<text x="90" y="245" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#0891b2" xml:space="preserve" font-weight="700">Host</text>
+<text x="90" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">mibox-shell</text>
+<text x="90" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">nc 127.0.0.1 12347</text>
+<text x="90" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">stty raw -echo</text>
+<rect x="360" y="210" width="250" height="260" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="361" y="228" width="4" height="224" rx="2" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<text x="380" y="245" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#7c3aed" xml:space="preserve" font-weight="700">adb server</text>
+<text x="380" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">forward tcp:12347</text>
+<text x="380" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">localabstract:</text>
+<text x="380" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">miboxroot</text>
+<rect x="650" y="210" width="300" height="260" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="651" y="228" width="4" height="224" rx="2" fill="#059669" stroke="none" stroke-width="1.5"/>
+<text x="670" y="245" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#059669" xml:space="preserve" font-weight="700">rootshell · uid 0</text>
+<text x="670" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">abstract socket</text>
+<text x="670" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">\0miboxroot</text>
+<text x="670" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">SO_PEERCRED</text>
+<text x="670" y="368" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">uid 0 / uid 2000</text>
+<rect x="990" y="210" width="150" height="260" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="991" y="228" width="4" height="224" rx="2" fill="#d97706" stroke="none" stroke-width="1.5"/>
+<text x="1010" y="245" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#d97706" xml:space="preserve" font-weight="700">forkpty()</text>
+<text x="1010" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">master</text>
+<text x="1010" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">slave</text>
+<text x="1010" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">pty</text>
+<rect x="1180" y="210" width="150" height="260" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1181" y="228" width="4" height="224" rx="2" fill="#475569" stroke="none" stroke-width="1.5"/>
+<text x="1200" y="245" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#475569" xml:space="preserve" font-weight="700">sh -i</text>
+<text x="1200" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">/system/bin/sh</text>
+<text x="1200" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">job control</text>
+<text x="1200" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">Ctrl-C / Z</text>
+<path d="M 320.0 340.0 L 356.0 340.0" fill="none" stroke="#0891b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<path d="M 610.0 340.0 L 646.0 340.0" fill="none" stroke="#0891b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<path d="M 950.0 340.0 L 986.0 340.0" fill="none" stroke="#0891b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<path d="M 1140.0 340.0 L 1176.0 340.0" fill="none" stroke="#0891b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<rect x="70" y="510" width="600" height="210" rx="16" fill="#ecfeff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="528" width="4" height="174" rx="2" fill="#0891b2" stroke="none" stroke-width="1.5"/>
+<text x="95" y="542" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#0f172a" xml:space="preserve" font-weight="700">Why an abstract socket</text>
+<text x="95" y="578" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155" xml:space="preserve">•  no filesystem entry to discover</text>
+<text x="95" y="606" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155" xml:space="preserve">•  no TCP port open on the box</text>
+<text x="95" y="634" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155" xml:space="preserve">•  only adb forward can reach it</text>
+<text x="95" y="662" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155" xml:space="preserve">•  a second bind fails silently → idempotent</text>
+<rect x="730" y="510" width="600" height="210" rx="16" fill="#ecfdf5" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="731" y="528" width="4" height="174" rx="2" fill="#059669" stroke="none" stroke-width="1.5"/>
+<text x="755" y="542" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#0f172a" xml:space="preserve" font-weight="700">Why a pty</text>
+<text x="755" y="578" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155" xml:space="preserve">•  line editing and history</text>
+<text x="755" y="606" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155" xml:space="preserve">•  Ctrl-C and Ctrl-Z reach the shell</text>
+<text x="755" y="634" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155" xml:space="preserve">•  job control works</text>
+<text x="755" y="662" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155" xml:space="preserve">•  the shell sees a real terminal</text>
+<text x="70" y="770" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#059669" xml:space="preserve" font-weight="700">Trust boundary: adb. Only uid 0 (adbd) and uid 2000 (adb shell) are accepted.</text>
+<line x1="70" y1="800" x2="1330" y2="800" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="814" width="18" height="4" rx="2" fill="#0891b2"/>
+<text x="96" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">host to adb</text>
+<rect x="205.89999999999998" y="814" width="18" height="4" rx="2" fill="#7c3aed"/>
+<text x="231.89999999999998" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">adb forward</text>
+<rect x="341.79999999999995" y="814" width="18" height="4" rx="2" fill="#059669"/>
+<text x="367.79999999999995" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">socket + pty</text>
+<rect x="484.59999999999997" y="814" width="18" height="4" rx="2" fill="#d97706"/>
+<text x="510.59999999999997" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">forkpty</text>
+<text x="1330" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve" text-anchor="end">no port is opened on the box</text>
+</svg>

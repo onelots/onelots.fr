@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="100%" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Same source, different binary</title>
+<desc id="dsc">Comparison of the reference MiCode build and the box kernel section maps, the symbol deltas, and the virtual-to-physical conversion used by the GPU bind.</desc>
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+  <feDropShadow dx="0" dy="7" stdDeviation="11" flood-color="#0f172a" flood-opacity="0.075"/>
+</filter>
+<marker id="a-cyan" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0891b2"/>
+</marker>
+<marker id="a-violet" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+</marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#059669"/>
+</marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#d97706"/>
+</marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+</marker>
+<marker id="a-slate" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+</marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1400" height="860" rx="16" fill="#f8fafc"/>
+<rect x="1" y="1" width="1398" height="858" rx="16" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<text x="70" y="58" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="2.2">FIGURE 07 · CARTOGRAPHY</text>
+<text x="70" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#0f172a" xml:space="preserve" font-weight="700">Same source, different binary</text>
+<text x="70" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#475569" xml:space="preserve">Section starts shift by +0x30000. Symbols inside .bss shift by another +0x10C0. The GPU needs physical addresses.</text>
+<line x1="70" y1="152" x2="1330" y2="152" stroke="#e2e8f0" stroke-width="1.5"/>
+
+<text x="180" y="178" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#0f172a" xml:space="preserve" font-weight="700">Reference build · MiCode OSS</text>
+<text x="820" y="178" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#0f172a" xml:space="preserve" font-weight="700">The box · PI 3934</text>
+<rect x="180" y="200" width="250" height="88" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="198" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#475569" xml:space="preserve" font-weight="700">.text</text>
+<text x="198" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#334155" xml:space="preserve">0xffffff8009080000</text>
+<text x="198" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0xd40000</text>
+<rect x="180" y="300" width="250" height="88" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.4"/>
+<text x="198" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#0891b2" xml:space="preserve" font-weight="700">.rodata</text>
+<text x="198" y="350" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#334155" xml:space="preserve">0xffffff8009dc0000</text>
+<text x="198" y="370" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0x54a000</text>
+<rect x="180" y="400" width="250" height="88" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="198" y="426" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#d97706" xml:space="preserve" font-weight="700">.init</text>
+<text x="198" y="450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#334155" xml:space="preserve">0xffffff800a310000</text>
+<text x="198" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0x500000</text>
+<rect x="180" y="500" width="250" height="88" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="198" y="526" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7c3aed" xml:space="preserve" font-weight="700">.data</text>
+<text x="198" y="550" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#334155" xml:space="preserve">0xffffff800a810000</text>
+<text x="198" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0x1c1200</text>
+<rect x="180" y="600" width="250" height="88" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="198" y="626" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#059669" xml:space="preserve" font-weight="700">.bss</text>
+<text x="198" y="650" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#334155" xml:space="preserve">0xffffff800a9d1200</text>
+<text x="198" y="670" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0x17b464</text>
+<rect x="820" y="200" width="250" height="88" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="838" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#475569" xml:space="preserve" font-weight="700">.text</text>
+<text x="838" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#334155" xml:space="preserve">0xffffff8009080000</text>
+<text x="838" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0xd60000</text>
+<rect x="820" y="300" width="250" height="88" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.4"/>
+<text x="838" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#0891b2" xml:space="preserve" font-weight="700">.rodata</text>
+<text x="838" y="350" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#334155" xml:space="preserve">0xffffff8009de0000</text>
+<text x="838" y="370" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0x560000</text>
+<rect x="820" y="400" width="250" height="88" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="838" y="426" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#d97706" xml:space="preserve" font-weight="700">.init</text>
+<text x="838" y="450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#334155" xml:space="preserve">0xffffff800a340000</text>
+<text x="838" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0x500000</text>
+<rect x="820" y="500" width="250" height="88" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="838" y="526" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7c3aed" xml:space="preserve" font-weight="700">.data</text>
+<text x="838" y="550" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#334155" xml:space="preserve">0xffffff800a840000</text>
+<text x="838" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0x1c1200</text>
+<rect x="820" y="600" width="250" height="88" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="838" y="626" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#059669" xml:space="preserve" font-weight="700">.bss</text>
+<text x="838" y="650" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#334155" xml:space="preserve">0xffffff800aa01200</text>
+<text x="838" y="670" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0x17b464</text>
+<path d="M 434.0 344.0 L 816.0 344.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<text x="625" y="336" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0891b2" xml:space="preserve" font-weight="700" text-anchor="middle">+0x20000</text>
+<path d="M 434.0 444.0 L 816.0 444.0" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-violet)"/>
+<text x="625" y="436" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve" font-weight="700" text-anchor="middle">+0x30000</text>
+<path d="M 434.0 544.0 L 816.0 544.0" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-violet)"/>
+<text x="625" y="536" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve" font-weight="700" text-anchor="middle">+0x30000</text>
+<path d="M 434.0 644.0 L 816.0 644.0" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-violet)"/>
+<text x="625" y="636" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve" font-weight="700" text-anchor="middle">+0x30000</text>
+<rect x="1110" y="190" width="220" height="500" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1111" y="208" width="4" height="464" rx="2" fill="#d97706" stroke="none" stroke-width="1.5"/>
+<text x="1130" y="220" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#0f172a" xml:space="preserve" font-weight="700">Symbol deltas</text>
+<text x="1128" y="260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#334155" xml:space="preserve">selinux_enforcing</text>
+<text x="1128" y="278" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve" font-weight="700">+0x30c0</text>
+<text x="1128" y="322" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#334155" xml:space="preserve">ss_initialized</text>
+<text x="1128" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve" font-weight="700">+0x30c0</text>
+<text x="1128" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#334155" xml:space="preserve">modprobe_path</text>
+<text x="1128" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve" font-weight="700">+0x30000</text>
+<text x="1128" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#334155" xml:space="preserve">security_hook_heads</text>
+<text x="1128" y="464" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve" font-weight="700">+0x30000</text>
+<text x="1128" y="508" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#334155" xml:space="preserve">linux_proc_banner</text>
+<text x="1128" y="526" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve" font-weight="700">+0x20000</text>
+<text x="1128" y="590" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve">same source,</text>
+<text x="1128" y="608" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve">different object sizes</text>
+<text x="1128" y="640" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#d97706" xml:space="preserve" font-weight="700">the .bss rule is</text>
+<text x="1128" y="658" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#d97706" xml:space="preserve" font-weight="700">not the .data rule</text>
+<rect x="70" y="720" width="1260" height="58" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="90" y="744" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">phys = VA - 0xffffff8008000000</text>
+<text x="90" y="766" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#334155" xml:space="preserve">example: 0xffffff800aada72c  →  0x2ada72c</text>
+<text x="720" y="744" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b" xml:space="preserve">the GPU bind takes the physical address</text>
+<text x="720" y="766" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b" xml:space="preserve">the CPU and kallsyms use the virtual address</text>
+<line x1="70" y1="800" x2="1330" y2="800" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="814" width="18" height="4" rx="2" fill="#0891b2"/>
+<text x="96" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">.rodata</text>
+<rect x="178.3" y="814" width="18" height="4" rx="2" fill="#d97706"/>
+<text x="204.3" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">.init</text>
+<rect x="272.8" y="814" width="18" height="4" rx="2" fill="#7c3aed"/>
+<text x="298.8" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">.data</text>
+<text x="1330" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve" text-anchor="end">section map from the boot log · deltas measured</text>
+</svg>

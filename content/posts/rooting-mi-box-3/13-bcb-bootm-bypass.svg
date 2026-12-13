@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="100%" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">How bcb uboot-command and bootm subcommands bypass the secure check</title>
+<desc id="dsc">Diagram of the misc BCB layout, U-Boot preboot invoking bcb uboot-command, the standard bootm path versus the subcommand path, and fallback behavior.</desc>
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+<feDropShadow dx="0" dy="7" stdDeviation="11" flood-color="#0f172a" flood-opacity="0.075"/>
+</filter>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#059669"/></marker>
+<marker id="a-cyan" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0891b2"/></marker>
+<marker id="a-violet" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/></marker>
+<marker id="a-slate" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/></marker>
+</defs>
+<rect x="0" y="0" width="1400" height="940" rx="16" fill="#f8fafc"/>
+<rect x="1" y="1" width="1398" height="938" rx="16" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<text x="70" y="58" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="2.2">FIGURE 13 · BYPASS</text>
+<text x="70" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#0f172a" xml:space="preserve" font-weight="700">BCB in, secure check bypassed</text>
+<text x="70" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#475569" xml:space="preserve">preboot runs bcb uboot-command; a non-numeric first argument to bootm takes the subcommand path before the SMC call.</text>
+<line x1="70" y1="152" x2="1330" y2="152" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="180" width="600" height="240" rx="16" fill="#ecfeff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="198" width="4" height="204" rx="2" fill="#0891b2"/>
+<text x="100" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">misc partition · 1088 bytes at 0x440</text>
+<text x="100" y="234" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">Written from stock Android root ADB before a power-cycle</text>
+<rect x="100" y="252" width="34" height="38" rx="6" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="106" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0x00</text>
+<rect x="134" y="252" width="34" height="38" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="140" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0x20</text>
+<rect x="168" y="252" width="381.1764705882353" height="38" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="174" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0x40</text>
+<text x="358.5882352941177" y="275" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#7c3aed" xml:space="preserve" text-anchor="middle">recovery[768] = U-Boot script</text>
+<rect x="549.1764705882354" y="252" width="127.05882352941177" height="38" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="555.1764705882354" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748b" xml:space="preserve">0x340</text>
+<text x="612.7058823529412" y="275" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#64748b" xml:space="preserve" text-anchor="middle">zero padding</text>
+<text x="100" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">script (197 bytes):</text>
+<text x="100" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#7c3aed" xml:space="preserve">usb start 0; if fatload usb 0 1080000 recovery.img; then</text>
+<text x="100" y="359" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#7c3aed" xml:space="preserve">if fatload usb 0 0x1000000 dtb.img; then</text>
+<text x="100" y="376" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#7c3aed" xml:space="preserve">if bootm start 1080000; then if bootm loados; then</text>
+<text x="100" y="393" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#7c3aed" xml:space="preserve">if bootm prep; then bootm go; fi; fi; fi; fi; fi</text>
+<text x="100" y="408" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b" xml:space="preserve">if fatload fails → script returns → do_bcb clears misc → stock boot</text>
+<rect x="730" y="180" width="600" height="240" rx="16" fill="#f5f3ff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="731" y="198" width="4" height="204" rx="2" fill="#7c3aed"/>
+<text x="760" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">U-Boot preboot</text>
+<text x="760" y="234" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">run cmdline_keys; run bcb_cmd; run factory_reset_poweroff_protect; run upgrade_check;</text>
+<text x="760" y="260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">run init_display; run storeargs;</text>
+<text x="760" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve" font-weight="700">bcb uboot-command; run switch_bootmode;</text>
+<path d="M 700 300 L 724 300" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-violet)"/>
+<text x="760" y="330" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#334155" xml:space="preserve">bcb reads 0x440 bytes from misc;</text>
+<text x="760" y="352" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#334155" xml:space="preserve">command matches prefix uboot-command;</text>
+<text x="760" y="374" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#334155" xml:space="preserve">recovery[768] is passed to run_command().</text>
+<text x="760" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#64748b" xml:space="preserve">do_bcb @ ~0x13e00 · do_bootm @ 0xcc9c · subcommand table @ 0xa7c20</text>
+<rect x="70" y="480" width="600" height="250" rx="16" fill="#fef2f2" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="498" width="4" height="214" rx="2" fill="#dc2626"/>
+<text x="100" y="512" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">bootm 0x1080000 · ordinary path</text>
+<text x="100" y="534" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">first argument is numeric</text>
+<text x="100" y="568" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">do_bootm() parses $loadaddr</text>
+<path d="M 340 588 L 340 624" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<text x="100" y="648" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#dc2626" xml:space="preserve">aml_sec_boot_check(AML_D_P_IMG_DECRYPT,</text>
+<text x="100" y="668" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#dc2626" xml:space="preserve">                     loadaddr, 0x1800000, 7)</text>
+<text x="100" y="696" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#64748b" xml:space="preserve">SMC 0x820000ff → AMLSECU RSA/AES wall</text>
+<rect x="730" y="480" width="600" height="250" rx="16" fill="#ecfdf5" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="731" y="498" width="4" height="214" rx="2" fill="#059669"/>
+<text x="760" y="512" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">bootm start 0x1080000 · subcommand path</text>
+<text x="760" y="534" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">first argument is a word</text>
+<text x="760" y="568" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#059669" xml:space="preserve">do_bootm() → do_bootm_subcommand()</text>
+<text x="760" y="592" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">start → loados → prep → go</text>
+<text x="760" y="616" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">do_bootm_states() without SMC</text>
+<text x="760" y="644" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#334155" xml:space="preserve">bootm go jumps to the kernel:</text>
+<text x="760" y="666" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#059669" xml:space="preserve">U-Boot never returns, so misc is never cleared</text>
+<text x="760" y="700" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">→ BCB persists across power-cycles</text>
+<path d="M 1030 420 L 1030 474" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<text x="70" y="784" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#475569" xml:space="preserve">The script is conditional: when the USB stick is absent, every nested if falls through and the BCB auto-clears on the next boot.</text>
+<text x="70" y="812" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#64748b" xml:space="preserve">The same bytes can be produced by mibox-bcb (arm / build / show / clear / restore), with backup and readback verification.</text>
+<line x1="70" y1="870" x2="1330" y2="870" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="888" width="18" height="4" rx="2" fill="#0891b2"/>
+<text x="96" y="895" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">misc payload</text>
+<rect x="201.6" y="888" width="18" height="4" rx="2" fill="#7c3aed"/>
+<text x="227.6" y="895" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">preboot command</text>
+<rect x="353.6" y="888" width="18" height="4" rx="2" fill="#dc2626"/>
+<text x="379.6" y="895" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">SMC gate</text>
+<rect x="458.0" y="888" width="18" height="4" rx="2" fill="#059669"/>
+<text x="484.0" y="895" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">bypass</text>
+<text x="1330" y="895" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve" text-anchor="end">no bootloader or env partition write</text>
+</svg>

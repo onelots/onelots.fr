@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="100%" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Proving an address without reading memory</title>
+<desc id="dsc">Six empirical oracles used to validate kernel addresses: uname, /proc/version, the SELinux AVC cache threshold, ip_forward, enforce, and kallsyms.</desc>
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+  <feDropShadow dx="0" dy="7" stdDeviation="11" flood-color="#0f172a" flood-opacity="0.075"/>
+</filter>
+<marker id="a-cyan" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0891b2"/>
+</marker>
+<marker id="a-violet" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+</marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#059669"/>
+</marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#d97706"/>
+</marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+</marker>
+<marker id="a-slate" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+</marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1400" height="860" rx="16" fill="#f8fafc"/>
+<rect x="1" y="1" width="1398" height="858" rx="16" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<text x="70" y="58" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="2.2">FIGURE 08 · ORACLES</text>
+<text x="70" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#0f172a" xml:space="preserve" font-weight="700">Proving an address without reading memory</text>
+<text x="70" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#475569" xml:space="preserve">Write, then observe a user-visible effect. Each oracle answers a different question.</text>
+<line x1="70" y1="152" x2="1330" y2="152" stroke="#e2e8f0" stroke-width="1.5"/>
+
+<rect x="70" y="180" width="400" height="230" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="198" width="4" height="194" rx="2" fill="#059669" stroke="none" stroke-width="1.5"/>
+<text x="95" y="210" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="1.5">ORACLE 1</text>
+<text x="95" y="240" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#0f172a" xml:space="preserve" font-weight="700">uname -s</text>
+<text x="95" y="270" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748b" xml:space="preserve">target</text>
+<text x="95" y="288" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#334155" xml:space="preserve">init_uts_ns + 8</text>
+<text x="95" y="314" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748b" xml:space="preserve">write</text>
+<text x="95" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#059669" xml:space="preserve">PWN3</text>
+<text x="95" y="368" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#059669" xml:space="preserve" font-weight="700">LinuPWN3</text>
+<text x="95" y="392" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve">.data +0x30000 and an exact 8-byte write</text>
+<rect x="500" y="180" width="400" height="230" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="501" y="198" width="4" height="194" rx="2" fill="#059669" stroke="none" stroke-width="1.5"/>
+<text x="525" y="210" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="1.5">ORACLE 2</text>
+<text x="525" y="240" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#0f172a" xml:space="preserve" font-weight="700">cat /proc/version</text>
+<text x="525" y="270" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748b" xml:space="preserve">target</text>
+<text x="525" y="288" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#334155" xml:space="preserve">linux_proc_banner</text>
+<text x="525" y="314" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748b" xml:space="preserve">write</text>
+<text x="525" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#059669" xml:space="preserve">PWNED %s</text>
+<text x="525" y="368" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#059669" xml:space="preserve" font-weight="700">PWNED Linuxon 4.9.113</text>
+<text x="525" y="392" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve">.rodata is writable by the GPU</text>
+<rect x="930" y="180" width="400" height="230" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="931" y="198" width="4" height="194" rx="2" fill="#059669" stroke="none" stroke-width="1.5"/>
+<text x="955" y="210" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="1.5">ORACLE 3</text>
+<text x="955" y="240" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#0f172a" xml:space="preserve" font-weight="700">avc/cache_threshold</text>
+<text x="955" y="270" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748b" xml:space="preserve">target</text>
+<text x="955" y="288" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#334155" xml:space="preserve">avc_cache_threshold</text>
+<text x="955" y="314" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748b" xml:space="preserve">write</text>
+<text x="955" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#059669" xml:space="preserve">4321</text>
+<text x="955" y="368" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#059669" xml:space="preserve" font-weight="700">4321</text>
+<text x="955" y="392" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve">a security variable, written and read back</text>
+<rect x="70" y="440" width="400" height="230" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="458" width="4" height="194" rx="2" fill="#dc2626" stroke="none" stroke-width="1.5"/>
+<text x="95" y="470" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="1.5">ORACLE 4</text>
+<text x="95" y="500" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#0f172a" xml:space="preserve" font-weight="700">ip_forward</text>
+<text x="95" y="530" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748b" xml:space="preserve">target</text>
+<text x="95" y="548" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#334155" xml:space="preserve">ipv4_devconf.data[0]</text>
+<text x="95" y="574" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748b" xml:space="preserve">write</text>
+<text x="95" y="592" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#dc2626" xml:space="preserve">1</text>
+<text x="95" y="628" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#dc2626" xml:space="preserve" font-weight="700">no change</text>
+<text x="95" y="652" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve">late .data drifts; +0x30000 is not universal</text>
+<rect x="500" y="440" width="400" height="230" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="501" y="458" width="4" height="194" rx="2" fill="#059669" stroke="none" stroke-width="1.5"/>
+<text x="525" y="470" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="1.5">ORACLE 5</text>
+<text x="525" y="500" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#0f172a" xml:space="preserve" font-weight="700">enforce</text>
+<text x="525" y="530" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748b" xml:space="preserve">target</text>
+<text x="525" y="548" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#334155" xml:space="preserve">0x2ada728</text>
+<text x="525" y="574" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748b" xml:space="preserve">write</text>
+<text x="525" y="592" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#059669" xml:space="preserve">0</text>
+<text x="525" y="628" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#059669" xml:space="preserve" font-weight="700">0</text>
+<text x="525" y="652" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve">the final target and the 8-byte block</text>
+<rect x="930" y="440" width="400" height="230" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="931" y="458" width="4" height="194" rx="2" fill="#059669" stroke="none" stroke-width="1.5"/>
+<text x="955" y="470" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="1.5">ORACLE 6</text>
+<text x="955" y="500" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#0f172a" xml:space="preserve" font-weight="700">kallsyms</text>
+<text x="955" y="530" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748b" xml:space="preserve">target</text>
+<text x="955" y="548" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#334155" xml:space="preserve">kptr_restrict</text>
+<text x="955" y="574" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748b" xml:space="preserve">write</text>
+<text x="955" y="592" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#059669" xml:space="preserve">0</text>
+<text x="955" y="628" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#059669" xml:space="preserve" font-weight="700">150,609 symbols</text>
+<text x="955" y="652" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve">every address, after uid 0</text>
+<rect x="70" y="700" width="1260" height="70" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="90" y="728" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155" xml:space="preserve">A failed oracle is ambiguous: the write may have failed, the address may be wrong,</text>
+<text x="90" y="748" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155" xml:space="preserve">or the CPU cache may still hold the old line. kallsyms resolves the ambiguity once uid 0 is available.</text>
+<line x1="70" y1="800" x2="1330" y2="800" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="814" width="18" height="4" rx="2" fill="#059669"/>
+<text x="96" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">confirmed</text>
+<rect x="192.1" y="814" width="18" height="4" rx="2" fill="#dc2626"/>
+<text x="218.1" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">failed</text>
+<rect x="293.5" y="814" width="18" height="4" rx="2" fill="#d97706"/>
+<text x="319.5" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">ambiguous</text>
+<text x="1330" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve" text-anchor="end">each write is 8 bytes at an 8-byte-aligned physical address</text>
+</svg>

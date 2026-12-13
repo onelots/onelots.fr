@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="100%" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">408 bytes that drive the pixel processor</title>
+<desc id="dsc">The 408-byte PP job layout, the eight-word render list, the PP pipeline, and the write-back target resolution through the GPU page table.</desc>
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+  <feDropShadow dx="0" dy="7" stdDeviation="11" flood-color="#0f172a" flood-opacity="0.075"/>
+</filter>
+<marker id="a-cyan" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0891b2"/>
+</marker>
+<marker id="a-violet" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+</marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#059669"/>
+</marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#d97706"/>
+</marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+</marker>
+<marker id="a-slate" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+</marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1400" height="860" rx="16" fill="#f8fafc"/>
+<rect x="1" y="1" width="1398" height="858" rx="16" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<text x="70" y="58" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="2.2">FIGURE 03 · THE JOB</text>
+<text x="70" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#0f172a" xml:space="preserve" font-weight="700">408 bytes that drive the pixel processor</text>
+<text x="70" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#475569" xml:space="preserve">Frame registers → render list → tile buffer → write-back. The target is a GPU VA; the bind decides which physical page that is.</text>
+<line x1="70" y1="152" x2="1330" y2="152" stroke="#e2e8f0" stroke-width="1.5"/>
+
+<rect x="70" y="180" width="380" height="590" rx="16" fill="#ecfeff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="198" width="4" height="554" rx="2" fill="#0891b2" stroke="none" stroke-width="1.5"/>
+<text x="95" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">job[408] · key offsets</text>
+<text x="95" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x008</text>
+<text x="150" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">user_job_ptr</text>
+<text x="272" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x7777</text>
+<text x="95" y="273" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x014</text>
+<text x="150" y="273" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">frame[0]</text>
+<text x="272" y="273" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">CMD_VA</text>
+<text x="95" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x018</text>
+<text x="150" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">frame[1]</text>
+<text x="272" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">+0x1000</text>
+<text x="95" y="327" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x020</text>
+<text x="150" y="327" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">frame[3]</text>
+<text x="272" y="327" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x02</text>
+<text x="95" y="354" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x02c</text>
+<text x="150" y="354" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">clear 0</text>
+<text x="272" y="354" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">col0/col1</text>
+<text x="95" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x034</text>
+<text x="150" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">clear 1</text>
+<text x="272" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">col0/col1</text>
+<text x="95" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x044</text>
+<text x="150" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">stack</text>
+<text x="272" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">+0x2000</text>
+<text x="95" y="435" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x048</text>
+<text x="150" y="435" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">stack size</text>
+<text x="272" y="435" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x04000400</text>
+<text x="95" y="462" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x054</text>
+<text x="150" y="462" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">origin</text>
+<text x="272" y="462" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">1, 1</text>
+<text x="95" y="489" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x05c</text>
+<text x="150" y="489" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">subpixel</text>
+<text x="272" y="489" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x77</text>
+<text x="95" y="516" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x060</text>
+<text x="150" y="516" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">tiebreak</text>
+<text x="272" y="516" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">1</text>
+<text x="95" y="543" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x068</text>
+<text x="150" y="543" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">scale</text>
+<text x="272" y="543" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0xE0C</text>
+<text x="95" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" font-weight="700">0x06c</text>
+<text x="150" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">layout</text>
+<text x="272" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x8888</text>
+<text x="95" y="597" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#7c3aed" xml:space="preserve" font-weight="700">0x0a8</text>
+<text x="150" y="597" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">WB0 select</text>
+<text x="272" y="597" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve">0x02</text>
+<text x="95" y="624" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#7c3aed" xml:space="preserve" font-weight="700">0x0ac</text>
+<text x="150" y="624" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">WB0 target</text>
+<text x="272" y="624" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve">wb_va</text>
+<text x="95" y="651" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#7c3aed" xml:space="preserve" font-weight="700">0x0b0</text>
+<text x="150" y="651" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">WB0 format</text>
+<text x="272" y="651" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve">0x06</text>
+<text x="95" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#7c3aed" xml:space="preserve" font-weight="700">0x0c0</text>
+<text x="150" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#334155" xml:space="preserve">WB0 flags</text>
+<text x="272" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve">0x02</text>
+<text x="95" y="730" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#d97706" xml:space="preserve" font-weight="700">WB0 flags at 168 + 6×4 = 192</text>
+<text x="95" y="752" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#d97706" xml:space="preserve">bit 1 → exactly 8 bytes</text>
+<rect x="490" y="180" width="840" height="200" rx="16" fill="#f5f3ff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="491" y="198" width="4" height="164" rx="2" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<text x="520" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Command list at CMD_VA</text>
+<text x="520" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#334155" xml:space="preserve">c[0] = 0x00000000        c[4] = 0x00000000</text>
+<text x="520" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#334155" xml:space="preserve">c[1] = 0xB8000000        c[5] = 0xBC000000</text>
+<text x="520" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#334155" xml:space="preserve">c[2] = 0xE0000002 | ((CMD_VA + 0x3000) &gt;&gt; 3)</text>
+<text x="520" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#334155" xml:space="preserve">c[3] = 0xB0000000        c[7] = 0x00000000</text>
+<text x="520" y="360" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">the minimal 1×1 clear sequence emitted by the stock blob</text>
+<rect x="490" y="400" width="840" height="180" rx="16" fill="#ecfeff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="491" y="418" width="4" height="144" rx="2" fill="#0891b2" stroke="none" stroke-width="1.5"/>
+<text x="520" y="432" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Pipeline</text>
+<rect x="515" y="452" width="110" height="42" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="570.0" y="476.675" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#0891b2" xml:space="preserve" text-anchor="middle">frame regs</text>
+<text x="570" y="518" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" text-anchor="middle">23 words</text>
+<path d="M 628.0 473.0 L 646.0 473.0" fill="none" stroke="#0891b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<rect x="649" y="452" width="110" height="42" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="704.0" y="476.675" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#0891b2" xml:space="preserve" text-anchor="middle">render list</text>
+<text x="704" y="518" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" text-anchor="middle">8 words</text>
+<path d="M 762.0 473.0 L 780.0 473.0" fill="none" stroke="#0891b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<rect x="783" y="452" width="110" height="42" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="838.0" y="476.675" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#0891b2" xml:space="preserve" text-anchor="middle">RSW</text>
+<text x="838" y="518" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" text-anchor="middle">state</text>
+<path d="M 896.0 473.0 L 914.0 473.0" fill="none" stroke="#0891b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<rect x="917" y="452" width="110" height="42" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="972.0" y="476.675" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#0891b2" xml:space="preserve" text-anchor="middle">PLBU</text>
+<text x="972" y="518" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" text-anchor="middle">polys</text>
+<path d="M 1030.0 473.0 L 1048.0 473.0" fill="none" stroke="#0891b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<rect x="1051" y="452" width="110" height="42" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="1106.0" y="476.675" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#0891b2" xml:space="preserve" text-anchor="middle">frag stack</text>
+<text x="1106" y="518" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" text-anchor="middle">0x400</text>
+<path d="M 1164.0 473.0 L 1182.0 473.0" fill="none" stroke="#0891b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<rect x="1185" y="452" width="110" height="42" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="1240.0" y="476.675" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#0891b2" xml:space="preserve" text-anchor="middle">tile → WB</text>
+<text x="1240" y="518" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" text-anchor="middle">128 B</text>
+<text x="520" y="558" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">the write-back is the last stage; its target is a GPU address</text>
+<rect x="490" y="600" width="840" height="170" rx="16" fill="#ecfdf5" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="491" y="618" width="4" height="134" rx="2" fill="#059669" stroke="none" stroke-width="1.5"/>
+<text x="520" y="632" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Target resolution</text>
+<rect x="515" y="655" width="170" height="42" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="600.0" y="679.675" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#059669" xml:space="preserve" text-anchor="middle">WB0 target 0x40000728</text>
+<path d="M 688.0 676.0 L 707.0 676.0" fill="none" stroke="#059669" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="710" y="655" width="170" height="42" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="795.0" y="679.675" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#059669" xml:space="preserve" text-anchor="middle">GPU page table</text>
+<path d="M 883.0 676.0 L 902.0 676.0" fill="none" stroke="#059669" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="905" y="655" width="170" height="42" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="990.0" y="679.675" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#059669" xml:space="preserve" text-anchor="middle">phys 0x2ada728</text>
+<path d="M 1078.0 676.0 L 1097.0 676.0" fill="none" stroke="#059669" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="1100" y="655" width="170" height="42" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="1185.0" y="679.675" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#059669" xml:space="preserve" text-anchor="middle">8 bytes</text>
+<text x="520" y="730" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">the bind wrote the PTE; the GPU does the rest</text>
+<line x1="70" y1="800" x2="1330" y2="800" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="814" width="18" height="4" rx="2" fill="#0891b2"/>
+<text x="96" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">frame registers</text>
+<rect x="233.5" y="814" width="18" height="4" rx="2" fill="#7c3aed"/>
+<text x="259.5" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">write-back registers</text>
+<rect x="431.5" y="814" width="18" height="4" rx="2" fill="#d97706"/>
+<text x="457.5" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">target flags</text>
+<text x="1330" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve" text-anchor="end">job size is encoded in the ioctl: 0x198 = 408</text>
+</svg>

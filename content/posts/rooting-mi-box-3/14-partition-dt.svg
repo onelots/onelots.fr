@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" width="100%" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">The Mi Box 3 partition table comes from the device tree</title>
+<desc id="dsc">Diagram showing no eMMC MPT/GPT, the 5.15 amlmmc fallback get_partition_from_dts, and the 20 contiguous partitions with offsets.</desc>
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+<feDropShadow dx="0" dy="7" stdDeviation="11" flood-color="#0f172a" flood-opacity="0.075"/>
+</filter>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#059669"/></marker>
+<marker id="a-cyan" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0891b2"/></marker>
+<marker id="a-violet" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/></marker>
+<marker id="a-slate" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/></marker>
+</defs>
+<rect x="0" y="0" width="1400" height="980" rx="16" fill="#f8fafc"/>
+<rect x="1" y="1" width="1398" height="978" rx="16" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<text x="70" y="58" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="2.2">FIGURE 14 · PARTITIONS</text>
+<text x="70" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#0f172a" xml:space="preserve" font-weight="700">Twenty partitions that were never on the disk</text>
+<text x="70" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#475569" xml:space="preserve">No MPT at 36 MiB, no GPT in LBA1, no magic in boot0 — the 2019 U-Boot hands the layout to Linux through /partitions.</text>
+<line x1="70" y1="152" x2="1330" y2="152" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="180" width="360" height="280" rx="16" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="198" width="4" height="244" rx="2" fill="#64748b"/>
+<text x="100" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">eMMC evidence</text>
+<text x="100" y="234" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">mmcblk0 · 7.28 GiB user area</text>
+<rect x="100" y="250" width="300" height="58" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="116" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#dc2626" xml:space="preserve">LBA 1 (offset 0x200)</text>
+<text x="116" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#64748b" xml:space="preserve">random bytes · no &quot;EFI PART&quot;</text>
+<rect x="100" y="320" width="300" height="58" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+<text x="116" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#d97706" xml:space="preserve">offset 0x2400000 (36 MiB)</text>
+<text x="116" y="364" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#64748b" xml:space="preserve">all zeroes · no &quot;MPT&quot; magic</text>
+<text x="100" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">boot0 / boot1 after grep -a -b -o MPT:</text>
+<text x="100" y="430" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">no match anywhere in first 64 MiB</text>
+<rect x="470" y="180" width="420" height="280" rx="16" fill="#ecfeff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="471" y="198" width="4" height="244" rx="2" fill="#0891b2"/>
+<text x="500" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">5.15 amlmmc · mmc_dtb.c</text>
+<text x="500" y="234" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">CONFIG_AMLOGIC_DTS_PARTITION=y</text>
+<rect x="500" y="252" width="360" height="42" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="680.0" y="277.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#0891b2" xml:space="preserve" text-anchor="middle">mmc_read_partition_tbl()</text>
+<text x="680" y="318" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve" text-anchor="middle">reads 1304 bytes at 0x2400000</text>
+<path d="M 680 330 L 680 360" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<text x="730" y="348" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b" xml:space="preserve" text-anchor="middle">magic error</text>
+<rect x="500" y="368" width="360" height="42" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="680.0" y="393.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#059669" xml:space="preserve" text-anchor="middle">get_partition_from_dts()</text>
+<text x="680" y="432" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve" text-anchor="middle">reads /partitions → contiguous from 0</text>
+<text x="680" y="450" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b" xml:space="preserve" text-anchor="middle">fills pt_fmt + checksum → add_emmc_partition()</text>
+<rect x="930" y="180" width="400" height="280" rx="16" fill="#f5f3ff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="931" y="198" width="4" height="244" rx="2" fill="#7c3aed"/>
+<text x="960" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">live DT /partitions</text>
+<text x="960" y="234" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">stock 4.9 read it; 5.15 had to relearn it</text>
+<text x="960" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#7c3aed" xml:space="preserve">parts = &lt;20&gt;;</text>
+<text x="960" y="276" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#475569" xml:space="preserve">part-0 = &lt;&amp;bootloader&gt;;</text>
+<text x="960" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#475569" xml:space="preserve">part-1 = &lt;&amp;reserved&gt;;</text>
+<text x="960" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#475569" xml:space="preserve">part-2 = &lt;&amp;cache&gt;;</text>
+<text x="960" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#475569" xml:space="preserve">part-3 = &lt;&amp;env&gt;;</text>
+<text x="960" y="364" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#475569" xml:space="preserve">part-5 = &lt;&amp;recovery&gt;; …</text>
+<text x="960" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">each node: pname / size / mask</text>
+<text x="960" y="420" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b" xml:space="preserve">mask = STORE_CODE / CACHE / DATA flags</text>
+<rect x="70" y="490" width="1260" height="390" rx="16" fill="#ecfdf5" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="508" width="4" height="354" rx="2" fill="#059669"/>
+<text x="100" y="522" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Result: 20 block devices laid out contiguously from offset 0</text>
+<text x="100" y="544" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">Offsets and sizes printed by add_emmc_partition() on the working 5.15 recovery boot</text>
+<rect x="90" y="553" width="590" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="100" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p01</text>
+<text x="138" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">bootloader</text>
+<text x="310" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x00000000</text>
+<text x="490" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">4 MiB</text>
+<text x="100" y="597" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p02</text>
+<text x="138" y="597" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">reserved  </text>
+<text x="310" y="597" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x00400000</text>
+<text x="490" y="597" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">8 MiB</text>
+<rect x="90" y="607" width="590" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="100" y="624" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p03</text>
+<text x="138" y="624" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">cache     </text>
+<text x="310" y="624" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x00c00000</text>
+<text x="490" y="624" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">256 MiB</text>
+<text x="100" y="651" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p04</text>
+<text x="138" y="651" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">env       </text>
+<text x="310" y="651" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x10c00000</text>
+<text x="490" y="651" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">4 MiB</text>
+<rect x="90" y="661" width="590" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="100" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p05</text>
+<text x="138" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">logo      </text>
+<text x="310" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x11000000</text>
+<text x="490" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">4 MiB</text>
+<text x="100" y="705" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p06</text>
+<text x="138" y="705" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700">recovery  </text>
+<text x="310" y="705" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x11400000</text>
+<text x="490" y="705" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700">24 MiB</text>
+<rect x="90" y="715" width="590" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="100" y="732" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p07</text>
+<text x="138" y="732" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">tee       </text>
+<text x="310" y="732" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x12c00000</text>
+<text x="490" y="732" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">32 MiB</text>
+<text x="100" y="759" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p08</text>
+<text x="138" y="759" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700">dtbo      </text>
+<text x="310" y="759" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x14c00000</text>
+<text x="490" y="759" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700">8 MiB</text>
+<rect x="90" y="769" width="590" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="100" y="786" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p09</text>
+<text x="138" y="786" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">cri_data  </text>
+<text x="310" y="786" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x15400000</text>
+<text x="490" y="786" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">8 MiB</text>
+<text x="100" y="813" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p10</text>
+<text x="138" y="813" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700">misc      </text>
+<text x="310" y="813" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x15c00000</text>
+<text x="490" y="813" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700">8 MiB</text>
+<rect x="700" y="553" width="590" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="710" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p11</text>
+<text x="748" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">param     </text>
+<text x="920" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x16400000</text>
+<text x="1100" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">16 MiB</text>
+<text x="710" y="597" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p12</text>
+<text x="748" y="597" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700">boot      </text>
+<text x="920" y="597" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x17400000</text>
+<text x="1100" y="597" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700">16 MiB</text>
+<rect x="700" y="607" width="590" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="710" y="624" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p13</text>
+<text x="748" y="624" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">rsv       </text>
+<text x="920" y="624" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x18400000</text>
+<text x="1100" y="624" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">16 MiB</text>
+<text x="710" y="651" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p14</text>
+<text x="748" y="651" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">vendor    </text>
+<text x="920" y="651" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x19400000</text>
+<text x="1100" y="651" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">100 MiB</text>
+<rect x="700" y="661" width="590" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="710" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p15</text>
+<text x="748" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">odm       </text>
+<text x="920" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x1f800000</text>
+<text x="1100" y="678" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">20 MiB</text>
+<text x="710" y="705" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p16</text>
+<text x="748" y="705" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">metadata  </text>
+<text x="920" y="705" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x20c00000</text>
+<text x="1100" y="705" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">16 MiB</text>
+<rect x="700" y="715" width="590" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="710" y="732" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p17</text>
+<text x="748" y="732" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">vbmeta    </text>
+<text x="920" y="732" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x21c00000</text>
+<text x="1100" y="732" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">2 MiB</text>
+<text x="710" y="759" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p18</text>
+<text x="748" y="759" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700">system    </text>
+<text x="920" y="759" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x21e00000</text>
+<text x="1100" y="759" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700">1300 MiB</text>
+<rect x="700" y="769" width="590" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="710" y="786" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p19</text>
+<text x="748" y="786" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">product   </text>
+<text x="920" y="786" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x73200000</text>
+<text x="1100" y="786" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569" xml:space="preserve">106 MiB</text>
+<text x="710" y="813" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">p20</text>
+<text x="748" y="813" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700">data      </text>
+<text x="920" y="813" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">0x79c00000</text>
+<text x="1100" y="813" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0f172a" xml:space="preserve" font-weight="700">5508 MiB</text>
+<text x="70" y="920" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">Commits: a3fa23884 (get_partition_from_dts fallback) · 14f41acdb (20-partition stock order + sizes in partition_mbox_once.dtsi)</text>
+<line x1="70" y1="910" x2="1330" y2="910" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="928" width="18" height="4" rx="2" fill="#64748b"/>
+<text x="96" y="935" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">evidence</text>
+<rect x="174.4" y="928" width="18" height="4" rx="2" fill="#0891b2"/>
+<text x="200.4" y="935" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">driver path</text>
+<rect x="299.2" y="928" width="18" height="4" rx="2" fill="#059669"/>
+<text x="325.2" y="935" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">DT fallback</text>
+<rect x="424.0" y="928" width="18" height="4" rx="2" fill="#7c3aed"/>
+<text x="450.0" y="935" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">DT source</text>
+<text x="1330" y="935" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve" text-anchor="end">stock table matched byte-for-byte · 20/20</text>
+</svg>

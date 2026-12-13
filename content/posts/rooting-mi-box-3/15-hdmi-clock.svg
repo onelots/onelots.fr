@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="100%" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">GXL HDMI PLL half-clock bug and recovery framebuffer routing</title>
+<desc id="dsc">Diagram comparing M=123 half-rate pixel clock with M=247 full-rate fix, the recovery mode sysfs trigger, and minui fb0 to fb1 remapping.</desc>
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+<feDropShadow dx="0" dy="7" stdDeviation="11" flood-color="#0f172a" flood-opacity="0.075"/>
+</filter>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#059669"/></marker>
+<marker id="a-cyan" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0891b2"/></marker>
+<marker id="a-violet" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/></marker>
+<marker id="a-slate" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/></marker>
+</defs>
+<rect x="0" y="0" width="1400" height="920" rx="16" fill="#f8fafc"/>
+<rect x="1" y="1" width="1398" height="918" rx="16" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<text x="70" y="58" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="2.2">FIGURE 15 · DISPLAY</text>
+<text x="70" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#0f172a" xml:space="preserve" font-weight="700">Half the pixel clock, and the wrong framebuffer</text>
+<text x="70" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#475569" xml:space="preserve">A stub in the GXL HDMI PLL left the bootloader multiplier in place; recovery also pointed minui at the unscanned simplefb.</text>
+<line x1="70" y1="152" x2="1330" y2="152" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="180" width="600" height="270" rx="16" fill="#fef2f2" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="198" width="4" height="234" rx="2" fill="#dc2626"/>
+<text x="100" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Bug: M = 123 left by the bootloader</text>
+<text x="100" y="234" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">set_gxl_hpll_clk_out() was an empty /* TODO */ stub</text>
+<rect x="100" y="252" width="170" height="42" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="185.0" y="277.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#dc2626" xml:space="preserve" text-anchor="middle">M = 123, N = 1</text>
+<path d="M 274 273 L 304 273" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<rect x="310" y="252" width="170" height="42" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="395.0" y="277.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#dc2626" xml:space="preserve" text-anchor="middle">DCO 2.97 GHz</text>
+<path d="M 484 273 L 514 273" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<rect x="520" y="252" width="120" height="42" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="580.0" y="277.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#dc2626" xml:space="preserve" text-anchor="middle">74.25 MHz</text>
+<text x="100" y="334" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#334155" xml:space="preserve">1080p60 timing on the wire:</text>
+<text x="100" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#dc2626" xml:space="preserve" font-weight="700">H = 33.75 kHz · V = 30 Hz</text>
+<text x="100" y="388" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">TV OSD: signal out of range → sleep in 28 s</text>
+<text x="100" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#64748b" xml:space="preserve">HHI_HDMI_PLL_CNTL readback: 0xc000027b</text>
+<rect x="730" y="180" width="600" height="270" rx="16" fill="#ecfdf5" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="731" y="198" width="4" height="234" rx="2" fill="#059669"/>
+<text x="760" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Fix: program M = 247 for the 5.94 GHz DCO</text>
+<text x="760" y="234" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">commit 5f059ad22 · hw_gxl.c · GXL has no x2 pre-multiplier</text>
+<rect x="760" y="252" width="170" height="42" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="845.0" y="277.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#059669" xml:space="preserve" text-anchor="middle">M = 0xf7 (247)</text>
+<path d="M 934 273 L 964 273" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="970" y="252" width="170" height="42" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="1055.0" y="277.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#059669" xml:space="preserve" text-anchor="middle">DCO 5.94 GHz</text>
+<path d="M 1144 273 L 1174 273" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="1180" y="252" width="120" height="42" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="1240.0" y="277.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#059669" xml:space="preserve" text-anchor="middle">148.5 MHz</text>
+<text x="760" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#059669" xml:space="preserve">1920 × 1080 @ 60 Hz: H = 67.5 kHz · V = 60 Hz</text>
+<text x="760" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#64748b" xml:space="preserve">lock bit 31 → cntl = 0xc00002f7</text>
+<text x="760" y="390" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#334155" xml:space="preserve">Reset bit 28, wait for PLL lock;</text>
+<text x="760" y="412" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">N, fractional term and analog loop left as bootloader set them.</text>
+<rect x="70" y="490" width="600" height="280" rx="16" fill="#fffbeb" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="508" width="4" height="244" rx="2" fill="#d97706"/>
+<text x="100" y="522" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Recovery inherits the U-Boot display mode</text>
+<text x="100" y="544" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">set_gxl_hpll_clk_out() is not called until a modeset happens</text>
+<rect x="100" y="562" width="250" height="40" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+<text x="225.0" y="586.025" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#d97706" xml:space="preserve" text-anchor="middle">/sys/class/display/mode</text>
+<path d="M 354 582 L 384 582" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-amber)"/>
+<text x="100" y="634" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve">echo &quot;$(cat /sys/class/display/mode)&quot; &gt; /sys/class/display/mode</text>
+<text x="100" y="664" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">→ config HPLL = 5940000</text>
+<text x="100" y="690" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">→ gxl hpll 5.94G: cntl=0xc00002f7</text>
+<text x="100" y="722" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">Recovery transforms a TV that rejects 30 Hz into a valid 1080p60 signal.</text>
+<rect x="730" y="490" width="600" height="280" rx="16" fill="#f5f3ff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="731" y="508" width="4" height="244" rx="2" fill="#7c3aed"/>
+<text x="760" y="522" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">The menu was drawn on the wrong fb</text>
+<text x="760" y="544" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">minui hard-codes /dev/graphics/fb0</text>
+<rect x="760" y="560" width="240" height="40" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="880.0" y="584.025" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#64748b" xml:space="preserve" text-anchor="middle">fb0 · simplefb</text>
+<text x="1010" y="578" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b" xml:space="preserve">U-Boot surface 0x3d800000</text>
+<text x="1010" y="594" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b" xml:space="preserve">not scanned by OSD</text>
+<rect x="760" y="620" width="240" height="40" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="880.0" y="644.025" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#059669" xml:space="preserve" text-anchor="middle">fb1 · OSD FB</text>
+<text x="1010" y="644" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#059669" xml:space="preserve">real platform plane (osd1)</text>
+<text x="760" y="692" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve">rm -f /dev/graphics/fb0</text>
+<text x="760" y="712" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve">ln -s /dev/graphics/fb1 /dev/graphics/fb0</text>
+<text x="760" y="732" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7c3aed" xml:space="preserve">setprop ctl.restart recovery</text>
+<text x="760" y="754" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155" xml:space="preserve">→ minui redraws the recovery menu on the scanned plane</text>
+<text x="70" y="822" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#475569" xml:space="preserve">Open follow-ups: make the modeset happen automatically at recovery start; ship the fb remap as a proper service; restore OSD scaling; bring up the Bluetooth remote.</text>
+<line x1="70" y1="850" x2="1330" y2="850" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="868" width="18" height="4" rx="2" fill="#dc2626"/>
+<text x="96" y="875" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">half-rate bug</text>
+<rect x="208.39999999999998" y="868" width="18" height="4" rx="2" fill="#059669"/>
+<text x="234.39999999999998" y="875" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">PLL fix</text>
+<rect x="306.0" y="868" width="18" height="4" rx="2" fill="#d97706"/>
+<text x="332.0" y="875" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">modeset trigger</text>
+<rect x="458.0" y="868" width="18" height="4" rx="2" fill="#7c3aed"/>
+<text x="484.0" y="875" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">fb remap</text>
+<text x="1330" y="875" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve" text-anchor="end">pixel clock: 148.5 MHz target</text>
+</svg>

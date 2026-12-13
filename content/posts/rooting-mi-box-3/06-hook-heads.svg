@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="100%" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">An empty list is a disabled check</title>
+<desc id="dsc">The security_hook_heads array, the linked list of LSM hook implementations before and after emptying it, and the two 8-byte writes used to clear a hook.</desc>
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+  <feDropShadow dx="0" dy="7" stdDeviation="11" flood-color="#0f172a" flood-opacity="0.075"/>
+</filter>
+<marker id="a-cyan" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0891b2"/>
+</marker>
+<marker id="a-violet" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+</marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#059669"/>
+</marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#d97706"/>
+</marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+</marker>
+<marker id="a-slate" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+</marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1400" height="860" rx="16" fill="#f8fafc"/>
+<rect x="1" y="1" width="1398" height="858" rx="16" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<text x="70" y="58" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="2.2">FIGURE 06 · LSM HOOKS</text>
+<text x="70" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#0f172a" xml:space="preserve" font-weight="700">An empty list is a disabled check</text>
+<text x="70" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#475569" xml:space="preserve">security_hook_heads is 197 list heads. call_int_hook() walks one list; if the list is empty, the check returns 0.</text>
+<line x1="70" y1="152" x2="1330" y2="152" stroke="#e2e8f0" stroke-width="1.5"/>
+
+<rect x="70" y="180" width="500" height="430" rx="16" fill="#f5f3ff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="198" width="4" height="394" rx="2" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<text x="95" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">security_hook_heads · 0xC50</text>
+<rect x="90" y="216" width="460" height="40" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="100" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7c3aed" xml:space="preserve" font-weight="700">0x080</text>
+<text x="170" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">capable</text>
+<circle cx="530" cy="236" r="4" fill="#7c3aed"/>
+<text x="100" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7c3aed" xml:space="preserve" font-weight="700">0x0e0</text>
+<text x="170" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">bprm_set_creds</text>
+<circle cx="530" cy="288" r="4" fill="#e2e8f0"/>
+<text x="100" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7c3aed" xml:space="preserve" font-weight="700">0x3a0</text>
+<text x="170" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">inode_permission</text>
+<circle cx="530" cy="340" r="4" fill="#e2e8f0"/>
+<text x="100" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7c3aed" xml:space="preserve" font-weight="700">0x4a0</text>
+<text x="170" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">file_permission</text>
+<circle cx="530" cy="392" r="4" fill="#e2e8f0"/>
+<text x="100" y="448" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7c3aed" xml:space="preserve" font-weight="700">0x560</text>
+<text x="170" y="448" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">file_open</text>
+<circle cx="530" cy="444" r="4" fill="#e2e8f0"/>
+<text x="100" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7c3aed" xml:space="preserve" font-weight="700">0x600</text>
+<text x="170" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">kernel_read_file</text>
+<circle cx="530" cy="496" r="4" fill="#e2e8f0"/>
+<rect x="90" y="528" width="460" height="40" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="100" y="552" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7c3aed" xml:space="preserve" font-weight="700">0x620</text>
+<text x="170" y="552" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">task_fix_setuid</text>
+<circle cx="530" cy="548" r="4" fill="#7c3aed"/>
+<text x="95" y="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b" xml:space="preserve">197 members × 16 bytes = 0xC50</text>
+<rect x="600" y="180" width="330" height="430" rx="16" fill="#ecfeff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="601" y="198" width="4" height="394" rx="2" fill="#0891b2" stroke="none" stroke-width="1.5"/>
+<text x="625" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#0f172a" xml:space="preserve" font-weight="700">Before · a list</text>
+<rect x="630" y="235" width="270" height="50" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.4"/>
+<text x="765" y="265" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#0891b2" xml:space="preserve" font-weight="700" text-anchor="middle">head</text>
+<rect x="630" y="325" width="270" height="50" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="765" y="355" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#7c3aed" xml:space="preserve" font-weight="700" text-anchor="middle">SELinux hook</text>
+<rect x="630" y="415" width="270" height="50" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="765" y="445" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#7c3aed" xml:space="preserve" font-weight="700" text-anchor="middle">capability hook</text>
+<rect x="630" y="505" width="270" height="50" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="765" y="535" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve" font-weight="700" text-anchor="middle">…</text>
+<path d="M 765.0 285.0 L 765.0 321.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<path d="M 765.0 375.0 L 765.0 411.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<path d="M 765.0 465.0 L 765.0 501.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<text x="780" y="310" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#64748b" xml:space="preserve">next</text>
+<text x="780" y="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#64748b" xml:space="preserve">next</text>
+<text x="780" y="490" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#64748b" xml:space="preserve">next</text>
+<text x="625" y="590" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve">each node is a security_hook_list</text>
+<rect x="960" y="180" width="370" height="430" rx="16" fill="#ecfdf5" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="961" y="198" width="4" height="394" rx="2" fill="#059669" stroke="none" stroke-width="1.5"/>
+<text x="985" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#0f172a" xml:space="preserve" font-weight="700">After · empty list</text>
+<rect x="1000" y="255" width="290" height="58" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+<text x="1145" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#059669" xml:space="preserve" font-weight="700" text-anchor="middle">head</text>
+<text x="1145" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#64748b" xml:space="preserve" text-anchor="middle">next = prev = &amp;head</text>
+<path d="M 1290 284 C 1330 284 1330 316 1290 316" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)"/>
+<rect x="1000" y="370" width="290" height="50" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1145" y="400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b" xml:space="preserve" text-anchor="middle">SELinux hook</text>
+<rect x="1000" y="445" width="290" height="50" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1145" y="475" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b" xml:space="preserve" text-anchor="middle">capability hook</text>
+<text x="1145" y="530" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b" xml:space="preserve" text-anchor="middle">orphaned</text>
+<text x="985" y="575" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#059669" xml:space="preserve" font-weight="700">call_int_hook() finds no node</text>
+<text x="985" y="595" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#059669" xml:space="preserve">and returns the default 0</text>
+<rect x="70" y="640" width="1260" height="130" rx="16" fill="#fffbeb" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="658" width="4" height="94" rx="2" fill="#d97706" stroke="none" stroke-width="1.5"/>
+<text x="95" y="672" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#0f172a" xml:space="preserve" font-weight="700">Two 8-byte writes per hook</text>
+<text x="95" y="706" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">capable          head 0xffffff800a8b29d8   phys 0x28b29d8</text>
+<text x="95" y="732" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#334155" xml:space="preserve">task_fix_setuid  head 0xffffff800a8b2f78   phys 0x28b2f78</text>
+<text x="900" y="672" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#d97706" xml:space="preserve" font-weight="700">write the head VA at [head] and [head+8]</text>
+<line x1="70" y1="800" x2="1330" y2="800" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="814" width="18" height="4" rx="2" fill="#7c3aed"/>
+<text x="96" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">highlighted hooks</text>
+<rect x="247.3" y="814" width="18" height="4" rx="2" fill="#64748b"/>
+<text x="273.3" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">other hooks</text>
+<rect x="383.2" y="814" width="18" height="4" rx="2" fill="#059669"/>
+<text x="409.2" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">empty list</text>
+<text x="1330" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve" text-anchor="end">offsets verified with _Static_assert</text>
+</svg>

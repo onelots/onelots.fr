@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="100%" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">The bind that trusts a number</title>
+<desc id="dsc">Comparison of the legitimate dma-buf bind path and the vulnerable external-memory bind path in the Mali Utgard driver, with the struct mali_bind layout and the compiled-out validation function.</desc>
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+  <feDropShadow dx="0" dy="7" stdDeviation="11" flood-color="#0f172a" flood-opacity="0.075"/>
+</filter>
+<marker id="a-cyan" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0891b2"/>
+</marker>
+<marker id="a-violet" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+</marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#059669"/>
+</marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#d97706"/>
+</marker>
+<marker id="a-red" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+</marker>
+<marker id="a-slate" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+</marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8.6" refY="5"
+ markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0 0 L10 5 L0 10 z" fill="#0f172a"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1400" height="860" rx="16" fill="#f8fafc"/>
+<rect x="1" y="1" width="1398" height="858" rx="16" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<text x="70" y="58" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve" font-weight="700" letter-spacing="2.2">FIGURE 02 · THE BUG</text>
+<text x="70" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#0f172a" xml:space="preserve" font-weight="700">The bind that trusts a number</text>
+<text x="70" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#475569" xml:space="preserve">A dma-buf bind resolves an object. An external bind writes the number into the GPU page table.</text>
+<line x1="70" y1="152" x2="1330" y2="152" stroke="#e2e8f0" stroke-width="1.5"/>
+
+<rect x="70" y="180" width="600" height="300" rx="16" fill="#f5f3ff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="198" width="4" height="264" rx="2" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<text x="100" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">struct mali_bind · 0x28 bytes</text>
+<text x="100" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#334155" xml:space="preserve">u64 ctx;            // +0x00</text>
+<text x="100" y="271" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#334155" xml:space="preserve">u32 vaddr;          // +0x08</text>
+<text x="100" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#334155" xml:space="preserve">u32 size;           // +0x0c</text>
+<text x="100" y="317" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#334155" xml:space="preserve">u32 flags;          // +0x10  BIND_*</text>
+<text x="100" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#334155" xml:space="preserve">u32 padding;        // +0x14</text>
+<text x="100" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#334155" xml:space="preserve">u32 word0;          // +0x18  phys OR fd</text>
+<text x="100" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#334155" xml:space="preserve">u32 rights;         // +0x1c</text>
+<text x="100" y="409" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#334155" xml:space="preserve">u32 ext_flags;      // +0x20</text>
+<text x="100" y="432" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#334155" xml:space="preserve">u32 pad2;           // +0x24</text>
+<text x="100" y="452" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#7c3aed" xml:space="preserve" font-weight="700">flags = 1 &lt;&lt; 11  →  word0 is a physical address</text>
+<rect x="730" y="180" width="600" height="300" rx="16" fill="#fef2f2" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="731" y="198" width="4" height="264" rx="2" fill="#dc2626" stroke="none" stroke-width="1.5"/>
+<text x="760" y="212" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Two ways to fill word0</text>
+<rect x="760" y="248" width="110" height="40" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="815.0" y="272.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#0891b2" xml:space="preserve" text-anchor="middle">mem_fd</text>
+<path d="M 874.0 268.0 L 904.0 268.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<rect x="910" y="248" width="140" height="40" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="980.0" y="272.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#0891b2" xml:space="preserve" text-anchor="middle">dma_buf</text>
+<path d="M 1054.0 268.0 L 1084.0 268.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<rect x="1090" y="248" width="180" height="40" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="1180.0" y="272.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#059669" xml:space="preserve" text-anchor="middle">owned pages</text>
+<text x="760" y="312" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">resolved and pinned by the kernel</text>
+<rect x="760" y="356" width="110" height="40" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="815.0" y="379.85" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#dc2626" xml:space="preserve" text-anchor="middle">0x2ada000</text>
+<path d="M 874.0 376.0 L 904.0 376.0" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<rect x="910" y="356" width="140" height="40" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="980.0" y="380.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#dc2626" xml:space="preserve" text-anchor="middle">no check</text>
+<path d="M 1054.0 376.0 L 1084.0 376.0" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<rect x="1090" y="356" width="180" height="40" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="1180.0" y="380.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#dc2626" xml:space="preserve" text-anchor="middle">kernel page</text>
+<text x="760" y="420" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748b" xml:space="preserve">trusted because it is just a number</text>
+<rect x="70" y="510" width="600" height="250" rx="16" fill="#ecfeff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="71" y="528" width="4" height="214" rx="2" fill="#0891b2" stroke="none" stroke-width="1.5"/>
+<text x="100" y="542" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">Legitimate path · BIND_DMA_BUF</text>
+<rect x="95" y="585" width="110" height="42" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="150.0" y="610.025" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" text-anchor="middle">fd</text>
+<path d="M 209.0 606.0 L 241.0 606.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<rect x="245" y="585" width="110" height="42" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="300.0" y="610.025" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" text-anchor="middle">dma_buf</text>
+<path d="M 359.0 606.0 L 391.0 606.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<rect x="395" y="585" width="110" height="42" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="450.0" y="610.025" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" text-anchor="middle">pin pages</text>
+<path d="M 509.0 606.0 L 541.0 606.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-cyan)"/>
+<rect x="545" y="585" width="110" height="42" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+<text x="600.0" y="610.025" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#0891b2" xml:space="preserve" text-anchor="middle">GPU PTE</text>
+<text x="100" y="662" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#334155" xml:space="preserve">the physical address is derived from an object</text>
+<text x="100" y="686" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#334155" xml:space="preserve">the caller already owns</text>
+<text x="100" y="724" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#059669" xml:space="preserve" font-weight="700">safe by construction</text>
+<rect x="730" y="510" width="600" height="250" rx="16" fill="#fef2f2" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="731" y="528" width="4" height="214" rx="2" fill="#dc2626" stroke="none" stroke-width="1.5"/>
+<text x="760" y="542" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#0f172a" xml:space="preserve" font-weight="700">External path · BIND_EXTERNAL</text>
+<rect x="755" y="585" width="110" height="42" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="810.0" y="610.025" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#dc2626" xml:space="preserve" text-anchor="middle">phys</text>
+<path d="M 869.0 606.0 L 901.0 606.0" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<rect x="905" y="585" width="110" height="42" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="960.0" y="610.025" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#dc2626" xml:space="preserve" text-anchor="middle">#if 0</text>
+<path d="M 1019.0 606.0 L 1051.0 606.0" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<rect x="1055" y="585" width="110" height="42" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="1110.0" y="610.025" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#dc2626" xml:space="preserve" text-anchor="middle">return OK</text>
+<path d="M 1169.0 606.0 L 1201.0 606.0" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-red)"/>
+<rect x="1205" y="585" width="110" height="42" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="1260.0" y="610.025" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#dc2626" xml:space="preserve" text-anchor="middle">GPU PTE</text>
+<text x="760" y="662" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#334155" xml:space="preserve">the physical address is whatever the caller</text>
+<text x="760" y="686" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#334155" xml:space="preserve">wrote into the structure</text>
+<text x="760" y="724" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#dc2626" xml:space="preserve" font-weight="700">→ any page, including kernel .bss</text>
+<line x1="70" y1="800" x2="1330" y2="800" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="70" y="814" width="18" height="4" rx="2" fill="#0891b2"/>
+<text x="96" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">dma-buf path</text>
+<rect x="212.8" y="814" width="18" height="4" rx="2" fill="#dc2626"/>
+<text x="238.8" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">external path</text>
+<rect x="362.5" y="814" width="18" height="4" rx="2" fill="#059669"/>
+<text x="388.5" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve">owned memory</text>
+<text x="1330" y="821" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b" xml:space="preserve" text-anchor="end">mali_mem_validation_check() is compiled out</text>
+</svg>
